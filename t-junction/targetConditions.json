@@ -1,0 +1,233 @@
+{
+  "source": {
+    "file": "cfd-project/walker_T-junc_2009.pdf",
+    "publication": "Nuclear Engineering and Design 240 (2010), 2107-2115",
+    "pdf_pages_used": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "notes": [
+      "The abstract reports an inner diameter of 51 mm; the simulation-setup section specifies 0.05 m. The simulation value is recorded below, with the discrepancy retained here.",
+      "Table 2 reports a velocity ratio of 1.6 for Case 8, although the listed bulk velocities (0.3 and 0.5 m/s) give approximately 1.67 using the paper's stated definition. The reported table value is retained.",
+      "The paper describes ANSYS-CFX 10 settings. These are reference conditions, not a ready-to-run OpenFOAM case."
+    ]
+  },
+  "geometry": {
+    "junction_angle_deg": 90,
+    "orientation": "horizontal",
+    "inner_diameter_m": 0.05,
+    "abstract_inner_diameter_m": 0.051,
+    "simulation_domain": {
+      "main_pipe_length_m": 0.6,
+      "side_branch_length_m": 0.3,
+      "side_branch_connection": "midpoint of main pipe"
+    },
+    "represented_lengths_in_diameters": {
+      "main_pipe": 12,
+      "side_branch": 6
+    },
+    "experimental_inlet_lengths_in_diameters": {
+      "main_pipe": 31,
+      "side_branch": 11
+    }
+  },
+  "fluid": {
+    "name": "water",
+    "property_model": "constant properties from the ANSYS-CFX library",
+    "density_kg_m3": null,
+    "dynamic_viscosity_Pa_s": null,
+    "temperature_K": null,
+    "properties_note": "The paper does not state numerical values for these properties."
+  },
+  "experiment": {
+    "thermal_condition": "adiabatic",
+    "main_inlet_fluid": "tap water",
+    "branch_inlet_fluid": "desalinated water",
+    "measured_mixing_indicator": "dissolved-ion concentration inferred from electrical conductivity"
+  },
+  "boundary_conditions": {
+    "mainInlet": {
+      "paper_name": "straight branch",
+      "velocity_profile": "fully developed profile imported from a long straight-pipe simulation",
+      "transport_scalar": 1
+    },
+    "branchInlet": {
+      "paper_name": "side branch",
+      "velocity_profile": "fully developed profile imported from a long straight-pipe simulation",
+      "transport_scalar": 0
+    },
+    "outlet": {
+      "condition": "cross-section-averaged relative static pressure",
+      "value_Pa": 0
+    },
+    "walls": {
+      "velocity": "no-slip",
+      "thermal": "adiabatic"
+    },
+    "inlet_profile_details": {
+      "precursor_turbulence_model": "k-epsilon",
+      "fully_developed_at_approximately_diameters": 10,
+      "profile_sample_location_diameters_from_precursor_inlet": 18,
+      "precursor_bulk_velocities_m_s": [
+        0.2,
+        0.3,
+        0.5,
+        0.7
+      ],
+      "turbulence_intensity_percent": 5,
+      "eddy_viscosity_ratio_percent": 10
+    }
+  },
+  "transport_scalar": {
+    "interpretation": "normalized passive scalar representing dissolved-ion concentration",
+    "main_inlet_value": 1,
+    "branch_inlet_value": 0,
+    "molecular_diffusion": "neglected",
+    "turbulent_schmidt_numbers_tested": [
+      0.9,
+      0.2,
+      0.1
+    ]
+  },
+  "simulation_setup": {
+    "analysis": "steady-state RANS",
+    "software_in_paper": "ANSYS-CFX 10",
+    "advection_scheme": "high resolution",
+    "rms_residual_target": 1e-5,
+    "turbulence_models": [
+      "k-epsilon",
+      "SST",
+      "BSL Reynolds stress model"
+    ]
+  },
+  "published_cases": [
+    {
+      "case": 1,
+      "main_bulk_velocity_m_s": 0.5,
+      "branch_bulk_velocity_m_s": 0.5,
+      "velocity_ratio_branch_over_main_reported": 1.0,
+      "turbulence_model": "SST",
+      "mesh_level": 0,
+      "turbulent_schmidt_number": 0.9,
+      "residual_target_met": true
+    },
+    {
+      "case": 2,
+      "main_bulk_velocity_m_s": 0.5,
+      "branch_bulk_velocity_m_s": 0.5,
+      "velocity_ratio_branch_over_main_reported": 1.0,
+      "turbulence_model": "SST",
+      "mesh_level": 1,
+      "turbulent_schmidt_number": 0.9,
+      "residual_target_met": false
+    },
+    {
+      "case": 3,
+      "main_bulk_velocity_m_s": 0.5,
+      "branch_bulk_velocity_m_s": 0.5,
+      "velocity_ratio_branch_over_main_reported": 1.0,
+      "turbulence_model": "SST",
+      "mesh_level": 2,
+      "turbulent_schmidt_number": 0.9,
+      "residual_target_met": false
+    },
+    {
+      "case": 4,
+      "main_bulk_velocity_m_s": 0.5,
+      "branch_bulk_velocity_m_s": 0.5,
+      "velocity_ratio_branch_over_main_reported": 1.0,
+      "turbulence_model": "k-epsilon",
+      "mesh_level": 1,
+      "turbulent_schmidt_number": 0.9,
+      "residual_target_met": true
+    },
+    {
+      "case": 5,
+      "main_bulk_velocity_m_s": 0.5,
+      "branch_bulk_velocity_m_s": 0.5,
+      "velocity_ratio_branch_over_main_reported": 1.0,
+      "turbulence_model": "BSL Reynolds stress model",
+      "mesh_level": 1,
+      "turbulent_schmidt_number": 0.9,
+      "residual_target_met": false
+    },
+    {
+      "case": 6,
+      "main_bulk_velocity_m_s": 0.5,
+      "branch_bulk_velocity_m_s": 0.5,
+      "velocity_ratio_branch_over_main_reported": 1.0,
+      "turbulence_model": "BSL Reynolds stress model",
+      "mesh_level": 1,
+      "turbulent_schmidt_number": 0.2,
+      "residual_target_met": false
+    },
+    {
+      "case": 7,
+      "main_bulk_velocity_m_s": 0.5,
+      "branch_bulk_velocity_m_s": 0.5,
+      "velocity_ratio_branch_over_main_reported": 1.0,
+      "turbulence_model": "BSL Reynolds stress model",
+      "mesh_level": 1,
+      "turbulent_schmidt_number": 0.1,
+      "residual_target_met": false
+    },
+    {
+      "case": 8,
+      "main_bulk_velocity_m_s": 0.3,
+      "branch_bulk_velocity_m_s": 0.5,
+      "velocity_ratio_branch_over_main_reported": 1.6,
+      "turbulence_model": "BSL Reynolds stress model",
+      "mesh_level": 1,
+      "turbulent_schmidt_number": 0.1,
+      "residual_target_met": false
+    },
+    {
+      "case": 9,
+      "main_bulk_velocity_m_s": 0.5,
+      "branch_bulk_velocity_m_s": 0.2,
+      "velocity_ratio_branch_over_main_reported": 0.4,
+      "turbulence_model": "BSL Reynolds stress model",
+      "mesh_level": 1,
+      "turbulent_schmidt_number": 0.1,
+      "residual_target_met": false
+    }
+  ],
+  "mesh_study": {
+    "wall_y_plus_below": 10,
+    "levels": [
+      {
+        "level": 0,
+        "total_elements": 246092,
+        "axial_cells": 87,
+        "axial_spacing_max_mm": 34.64,
+        "axial_spacing_min_mm": 3.85,
+        "cross_stream_cells": 59,
+        "cross_stream_spacing_max_mm": 1.46
+      },
+      {
+        "level": 1,
+        "total_elements": 783360,
+        "axial_cells": 131,
+        "axial_spacing_max_mm": 23.91,
+        "axial_spacing_min_mm": 2.5,
+        "cross_stream_cells": 85,
+        "cross_stream_spacing_max_mm": 1.0
+      },
+      {
+        "level": 2,
+        "total_elements": 2643840,
+        "axial_cells": 196,
+        "axial_spacing_max_mm": 16.2,
+        "axial_spacing_min_mm": 1.67,
+        "cross_stream_cells": 127,
+        "cross_stream_spacing_max_mm": 0.67
+      }
+    ],
+    "reported_level_2_vs_level_1_mean_difference_percent": {
+      "axial_velocity": 1.6,
+      "transport_scalar": 1.4
+    }
+  }
+}

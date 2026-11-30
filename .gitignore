@@ -1,5 +1,9 @@
 # Custom
 cfd-project/
+mesh-tests/
+
+/t-junction/*.msh
+/t-junction/constant/polyMesh/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
