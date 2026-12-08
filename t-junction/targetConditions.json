@@ -35,11 +35,12 @@
   },
   "fluid": {
     "name": "water",
-    "property_model": "constant properties from the ANSYS-CFX library",
-    "density_kg_m3": null,
-    "dynamic_viscosity_Pa_s": null,
-    "temperature_K": null,
-    "properties_note": "The paper does not state numerical values for these properties."
+    "property_model": "constant",
+    "temperature_C": 20,
+    "density_kg_m3": 998.2,
+    "dynamic_viscosity_Pa_s": 0.001002,
+    "kinematic_viscosity_m2_s": 1.004e-6,
+    "properties_source": "User-provided values; the paper states that constant water properties were used but does not give numerical values."
   },
   "experiment": {
     "thermal_condition": "adiabatic",
