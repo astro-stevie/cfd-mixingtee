@@ -11,7 +11,8 @@
     "notes": [
       "The abstract reports an inner diameter of 51 mm; the simulation-setup section specifies 0.05 m. The simulation value is recorded below, with the discrepancy retained here.",
       "Table 2 reports a velocity ratio of 1.6 for Case 8, although the listed bulk velocities (0.3 and 0.5 m/s) give approximately 1.67 using the paper's stated definition. The reported table value is retained.",
-      "The paper describes ANSYS-CFX 10 settings. These are reference conditions, not a ready-to-run OpenFOAM case."
+      "The paper describes ANSYS-CFX 10 settings. These are reference conditions, not a ready-to-run OpenFOAM case.",
+      "Section 2.2 states turbulence intensity and eddy viscosity ratio as 'the default values of ANSYS-CFX (5 and 10%, respectively)'. The CFX default eddy viscosity ratio is mu_t/mu = 10 (dimensionless), so the '%' is taken to apply only to the turbulence intensity; eddy_viscosity_ratio is recorded as 10."
     ]
   },
   "geometry": {
@@ -40,7 +41,7 @@
     "density_kg_m3": 998.2,
     "dynamic_viscosity_Pa_s": 0.001002,
     "kinematic_viscosity_m2_s": 1.004e-6,
-    "properties_source": "User-provided values; the paper states that constant water properties were used but does not give numerical values."
+    "properties_source": "User-provided values, identical to those used in the ANSYS Fluent runs; the paper states that constant water properties were used but does not give numerical values."
   },
   "experiment": {
     "thermal_condition": "adiabatic",
@@ -78,7 +79,7 @@
         0.7
       ],
       "turbulence_intensity_percent": 5,
-      "eddy_viscosity_ratio_percent": 10
+      "eddy_viscosity_ratio": 10
     }
   },
   "transport_scalar": {
