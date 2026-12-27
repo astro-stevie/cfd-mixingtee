@@ -5,6 +5,7 @@ TODO.md
 
 /t-junction/*.msh
 /t-junction/constant/polyMesh/
+/T-junction-Ansys/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

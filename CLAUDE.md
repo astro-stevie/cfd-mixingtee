@@ -41,6 +41,8 @@ as the READMEs do.
     There are no solver dictionaries yet (`fvSchemes`, `fvSolution`, `0/` fields,
     `physicalProperties`/`momentumTransport`).
   - `README.md`: the meshing workflow.
+- `cluster/`: `sync.sh` (rsync push/pull of one case) and a `README.md` with the SSH
+  set-up for the course server.
 - `mesh-tests/channel/`: a `blockMesh` warm-up case (a rectangular channel).
   **Gitignored**, so it exists only locally.
 - `cfd-project/`: reference PDFs (Walker 2009 and 2010 papers, the OECD/NEA CSNI
@@ -68,6 +70,11 @@ After `gmshToFoam`, every patch has type `patch`. Before running a solver, chang
 The generated `*.msh` and `constant/polyMesh/` are gitignored and are regenerated
 from `geometry.geo`. Do not edit them by hand except for the boundary-type change
 above.
+
+## Compute cluster
+
+The project has access to a compute cluster. Use it for training and large
+simulations instead of running them locally. See `cluster/README.md`.
 
 ## Current state and known gaps
 

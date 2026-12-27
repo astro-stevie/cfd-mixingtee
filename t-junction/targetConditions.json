@@ -39,7 +39,7 @@
     "property_model": "constant",
     "temperature_C": 20,
     "density_kg_m3": 998.2,
-    "dynamic_viscosity_Pa_s": 0.001002,
+    "dynamic_viscosity_Pa_s": 0.001003,
     "kinematic_viscosity_m2_s": 1.004e-6,
     "properties_source": "User-provided values, identical to those used in the ANSYS Fluent runs; the paper states that constant water properties were used but does not give numerical values."
   },
