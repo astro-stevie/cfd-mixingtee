@@ -2,10 +2,16 @@
 cfd-project/
 mesh-tests/
 TODO.md
+documentation/
 
 /t-junction/*.msh
 /t-junction/constant/polyMesh/
 /T-junction-Ansys/
+
+/t-junction/[1-9]*/
+/t-junction/postProcessing/
+/t-junction/log.*
+/t-junction/*.OpenFOAM
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

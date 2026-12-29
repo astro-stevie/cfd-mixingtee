@@ -1,10 +1,10 @@
 SetFactory("OpenCASCADE");
 
-D = 1;
+D = 0.05;
 R = D / 2;
-mainInletLength = 5 * D;
-mainOutletLength = 10 * D;
-branchInletLength = 5 * D;
+mainInletLength = 6 * D;
+mainOutletLength = 6 * D;
+branchInletLength = 6 * D;
 targetSize = D / 8;
 tol = D * 1e-5;
 
