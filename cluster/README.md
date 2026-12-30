@@ -18,10 +18,11 @@ ssh-keygen -t ed25519 -f ~/.ssh/id_cfd_student
 ssh-copy-id -i ~/.ssh/id_cfd_student.pub cfd-student
 ```
 
-This uses a `cfd-student` entry in `~/.ssh/config`:
+This uses two entries in `~/.ssh/config`. `cfd-student` is for the script and for
+single commands; `cfd-work` opens a shell in your own folder:
 
 ```
-Host cfd-student
+Host cfd-student cfd-work
   HostName <server>
   User <user>
   IdentityFile ~/.ssh/id_cfd_student
@@ -30,6 +31,17 @@ Host cfd-student
   ControlPath ~/.ssh/cm-%r@%h:%p
   ControlPersist 10m
   ServerAliveInterval 60
+
+Host cfd-work
+  RequestTTY yes
+  RemoteCommand cd ~/<your-folder> && exec bash -l
+```
+
+The account is shared, so everyone works in a folder of their own. Create it once on
+the server, then name it in `cluster/local.conf` (not in Git):
+
+```sh
+remote_root=<your-folder>
 ```
 
 ## Workflow
@@ -38,20 +50,22 @@ From the repository root; add `-n` to `push` or `pull` for a dry run:
 
 ```sh
 cluster/sync.sh push t-junction     # inputs and mesh to the cluster
-ssh cfd-student                     # then: cd cfd-mixingtee/t-junction
+ssh cfd-work                        # then: cd t-junction
                                     #       qsub <jobscript>, qstat, qdel <id>
 cluster/sync.sh pull t-junction     # results back
 ```
 
+- Each case lands in `~/<your-folder>/<case-dir>`. Submit jobs from inside the case
+  directory and keep `#$ -cwd` in the job script, so that the output stays there too.
 - `push` sends everything except results, logs, `processor*/` and the Gmsh
   `.msh` file. It never deletes anything on the cluster, so files removed or
   renamed locally have to be removed there by hand.
 - `pull` fetches only time directories, `postProcessing/`, `log.*` and the job
-  output (`*.o<id>`). It cannot overwrite local inputs. Run `reconstructPar` in
+  output (`*.o<id>`). It cannot overwrite local inputs, but it
+  replaces local results and logs of the same name. Run `reconstructPar` in
   the job first, because `processor*/` is not fetched.
 
-`CLUSTER_HOST` and `CLUSTER_DIR` override the SSH alias and the remote directory
-(default `~/cfd-mixingtee`).
+`CLUSTER_HOST` overrides the SSH alias.
 
 ## Rules and open points
 

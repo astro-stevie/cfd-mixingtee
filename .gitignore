@@ -2,10 +2,12 @@
 CLAUDE.md
 cfd-project/
 TODO.md
+cluster/
 
 /t-junction/*.msh
 /t-junction/constant/polyMesh/
 /T-junction-Ansys/
+/cluster/local.conf
 
 /t-junction/[1-9]*/
 /t-junction/postProcessing/
