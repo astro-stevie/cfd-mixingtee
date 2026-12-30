@@ -1,8 +1,7 @@
 # Custom
+CLAUDE.md
 cfd-project/
-mesh-tests/
 TODO.md
-documentation/
 
 /t-junction/*.msh
 /t-junction/constant/polyMesh/
