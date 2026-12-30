@@ -1,0 +1,44 @@
+FoamFile
+{
+    format      ascii;
+    class       dictionary;
+    location    "system";
+    object      walkerLines;
+}
+
+type                sets;
+libs                ("libsampling.so");
+writeControl        writeTime;
+setFormat           raw;
+interpolationScheme cellPoint;
+fields              (theta U);
+
+sets
+{
+    xD1
+    {
+        type    lineUniform;
+        axis    y;
+        start   (0.05 -0.0245 0.0015);
+        end     (0.05  0.0245 0.0015);
+        nPoints 50;
+    }
+
+    xD3
+    {
+        type    lineUniform;
+        axis    y;
+        start   (0.15 -0.0245 0.0015);
+        end     (0.15  0.0245 0.0015);
+        nPoints 50;
+    }
+
+    xD5.3
+    {
+        type    lineUniform;
+        axis    y;
+        start   (0.265 -0.0245 0.0015);
+        end     (0.265  0.0245 0.0015);
+        nPoints 50;
+    }
+}

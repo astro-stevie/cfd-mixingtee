@@ -39,6 +39,15 @@ solvers
         tolerance       1e-05;
         relTol          0.1;
     }
+
+    theta
+    {
+        solver          PBiCGStab;
+        preconditioner  DILU;
+        tolerance       1e-10;
+        relTol          0.01;
+    }
+
 }
 
 SIMPLE
@@ -60,8 +69,8 @@ relaxationFactors
     {
         U               0.7; // 0.9 is more stable but 0.95 more convergent
         ".*"            0.7; // 0.9 is more stable but 0.95 more convergent
+        theta           1; 
     }
 }
-
 
 // ************************************************************************* //
