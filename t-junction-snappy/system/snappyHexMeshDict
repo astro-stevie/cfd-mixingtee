@@ -1,0 +1,38 @@
+FoamFile { format ascii; class dictionary; object snappyHexMeshDict; }
+
+#includeEtc "caseDicts/mesh/generation/snappyHexMeshDict.cfg"
+
+castellatedMesh on;
+snap            on;
+addLayers       on;
+
+geometry
+{
+    walls { type triSurface; file "walls.stl"; }
+}
+
+castellatedMeshControls
+{
+    features ( { file "walls.eMesh"; level 0; } );
+    refinementSurfaces
+    {
+        walls { level (0 0); patchInfo { type wall; } }
+    }
+    refinementRegions {}
+    insidePoint (0.0011 0.0012 0.0013);
+}
+
+snapControls
+{
+    explicitFeatureSnap true;
+    implicitFeatureSnap false;
+}
+
+addLayersControls
+{
+    relativeSizes       true;
+    layers { walls { nSurfaceLayers 1; } }
+    expansionRatio      1.0;
+    finalLayerThickness 0.9;
+    minThickness        0.2;
+}

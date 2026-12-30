@@ -13,6 +13,15 @@ documentation/
 /t-junction/log.*
 /t-junction/*.OpenFOAM
 
+/t-junction-snappy/constant/geometry/
+/t-junction-snappy/constant/polyMesh/
+/t-junction-snappy/constant/extendedFeatureEdgeMesh/
+/t-junction-snappy/[1-9]*/
+/t-junction-snappy/processor*/
+/t-junction-snappy/postProcessing/
+/t-junction-snappy/log.*
+/t-junction-snappy/*.OpenFOAM
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
